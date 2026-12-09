@@ -70,7 +70,7 @@ export const config = {
     process.env.OTARI_SYSTEM_PROMPT ||
     'output only a git patch file which can be directly applied to the repo, without anything else',
   git: {
-    httpsToken: process.env.GIT_HTTPS_TOKEN as string,
+    githubHttpsToken: process.env.GIT_HTTPS_TOKEN as string,
     gitlabcomhttpsToken: process.env.GITLAB_COM_HTTPS_TOKEN as string,
     gitlabhttpsToken: process.env.GITLAB_HTTPS_TOKEN as string,
     cloneTimeoutMs: parseInt(process.env.GIT_CLONE_TIMEOUT_MS || '300000', 10),

@@ -241,7 +241,7 @@ export const encodeProjectWithGit = async (
     platform,
     tokens: {
       gitlabComToken: config.git.gitlabcomhttpsToken,
-      githubToken: config.git.httpsToken,
+      githubToken: config.git.githubHttpsToken,
     },
   });
 

@@ -115,7 +115,7 @@ preserved.
         author: { name: 'ffmpeglab', email: 'info@ffmpeglab.com' },
         tokens: {
           gitlabComToken: config.git.gitlabcomhttpsToken,
-          githubToken: config.git.httpsToken,
+          githubToken: config.git.githubHttpsToken,
         },
       });
 

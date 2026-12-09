@@ -25,7 +25,7 @@ export const openMergeRequest = async (
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${config.git.httpsToken}`,
+          Authorization: `Bearer ${config.git.githubHttpsToken}`,
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': '2022-11-28',
           'Content-Type': 'application/json',
