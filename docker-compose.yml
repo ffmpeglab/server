@@ -4,7 +4,6 @@ networks:
   public:   # Standard bridge network, created by Compose on docker compose up
 services:
   api:
-    restart: unless-stopped
     image: ffmpeglab/server
     ports:
       - "3000:3000"

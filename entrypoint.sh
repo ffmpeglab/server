@@ -5,6 +5,8 @@ export NVM_DIR="$HOME/.nvm"
 
 export FFMPEG_PATH="$(which ffmpeg)"
 export BWRAP_PATH="$(which bwrap)"
+export DENO_PATH="/root/.deno/bin/deno"
+
 mount -t proc proc /mnt
 mount -o remount,rw /proc/sys
 node dist/main.js
