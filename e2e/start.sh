@@ -25,6 +25,7 @@ export DB_PORT=54322
 export SUPABASE_JWKS_URL="http://${SUPABASE_FQDN}:54321/auth/v1/.well-known/jwks.json"
 export SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
 export SUPABASE_PROJECT_ID="local"
+export PIPELINES_API_ENABLED="true"
 #SERVER .env
 export SERVER_DIR="."
 echo "DATABASE_URL=${DATABASE_URL}" >> $SERVER_DIR/.env;
@@ -43,6 +44,7 @@ echo "SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}" >> $SERVER_DIR/.env;
 echo "SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY}" >> $SERVER_DIR/.env;
 echo "SUPABASE_JWKS_URL=${SUPABASE_JWKS_URL}" >> $SERVER_DIR/.env;
 echo "SUPABASE_PROJECT_ID=${SUPABASE_PROJECT_ID}" >> $SERVER_DIR/.env;
+echo "PIPELINES_API_ENABLED=${PIPELINES_API_ENABLED}" >> $SERVER_DIR/.env;
 cat .env
 ls -1 .
 
@@ -168,10 +170,6 @@ pip install boto3
 
 echo -e "${GREEN} Preparing server...${NC}"
 sudo docker build . --tag=ffmpeglab/server 
-sudo docker compose up -d
-sleep 10
-# Run E2E tests (they will exit on failure)
-./e2e/render.sh
-./e2e/s3.sh
-
-echo -e "${GREEN}🎉 All E2E tests passed!${NC}"
+sudo docker compose up &
+sleep 20
+./e2e/run.sh

@@ -133,7 +133,7 @@ export class PipelinesService {
           // console.info('after writing yml, starting transpiler');
 
           const transpiler = spawn(
-            'deno',
+            config.denoPath,
             [
               'run',
               '--allow-env',

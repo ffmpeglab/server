@@ -1,62 +1,8 @@
 #!/bin/bash
 set -e
 # s3.sh — bash orchestrates the API, exports credentials, then runs python verifier.
-
-RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'
-DEBUG=${DEBUG:-0}
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-: "${API_HOST:?API_HOST not set}"
-: "${API_KEY:?API_KEY not set}"
-
-command -v jq     &> /dev/null || { echo -e "${RED}❌ jq required${NC}"; exit 1; }
-command -v python3 &> /dev/null || { echo -e "${RED}❌ python3 required${NC}"; exit 1; }
-python3 -c 'import boto3' 2>/dev/null \
-  || { echo -e "${RED}❌ boto3 required: pip install boto3${NC}"; exit 1; }
-
-call_api() {
-    local method="$1"
-    local endpoint="$2"
-    local data="${3:-}"
-    local url="${API_HOST}${endpoint}"
-    local response_file
-    local http_code
-    response_file=$(mktemp)
-
-    echo -e "${YELLOW}📡 ${method} ${url}${NC}" >&2
-
-    if [[ -n "$data" ]]; then
-        http_code=$(curl -s -w "%{http_code}" -o "$response_file" -X "$method" \
-            -H "Authorization: Bearer ${API_KEY}" \
-            -H "Content-Type: application/json" \
-            -d "$data" "$url")
-    else
-        http_code=$(curl -s -w "%{http_code}" -o "$response_file" -X "$method" \
-            -H "Authorization: Bearer ${API_KEY}" \
-            -H "Content-Type: application/json" \
-            "$url")
-    fi
-
-    [[ "$DEBUG" -eq 1 ]] && {
-        echo -e "${YELLOW}🐞 HTTP ${http_code}:${NC}" >&2
-        cat "$response_file" >&2
-        echo >&2
-    }
-
-    if [[ ! "$http_code" =~ ^2[0-9][0-9]$ ]]; then
-        echo -e "${RED}❌ Request failed: ${method} ${endpoint} → HTTP ${http_code}${NC}" >&2
-        cat "$response_file" >&2
-        rm -f "$response_file"
-        exit 1
-    fi
-
-    cat "$response_file"
-    rm -f "$response_file"
-}
-
+source ./e2e/helper.sh
 # ---- Security check: endpoint must reject unauthenticated requests ----
-echo -e "${YELLOW}🚀 s3config E2E starting${NC}"
-
 echo -e "${YELLOW}➡️  Checking endpoint requires auth...${NC}"
 UNAUTH_CODE=$(curl -s -o /dev/null -w "%{http_code}" "${API_HOST}/files/s3config")
 if [[ "$UNAUTH_CODE" =~ ^2[0-9][0-9]$ ]]; then
