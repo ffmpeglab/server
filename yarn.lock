@@ -4109,10 +4109,10 @@ get-uri@8.0.1:
     data-uri-to-buffer "8.0.0"
     debug "^4.3.4"
 
-git-adapter@^1.0.2:
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/git-adapter/-/git-adapter-1.0.2.tgz#97e38fd0797ddd93fc0a59480c74b4103d00d211"
-  integrity sha512-52QuVKQsyrP7PsQVd24L/pDXOBl2yNbMwDkOLgT/cH0/KudzpzYYs1gWsTL3s4uN60VNk7+ugV9zw2Ihmt78Jg==
+git-adapter@^1.1.1:
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/git-adapter/-/git-adapter-1.1.1.tgz#19bca0ac2b8e45adb77ae1221e9ac98d578aa0ba"
+  integrity sha512-h+KYOJZGTl5CvELZSk6IKTtKeSnX9lzIBSkbTpb3z/xXDV8AfKpKlu7jB9c1yptVEfkcbG0chHd5upEHgV9cHg==
 
 glob-parent@^6.0.2:
   version "6.0.2"

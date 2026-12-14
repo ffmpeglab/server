@@ -29,7 +29,7 @@ export const acceptGitHubInvitesIfNeeded = async (
   }
   if (host !== 'github.com') return;
 
-  const token = config.git.httpsToken;
+  const token = config.git.githubHttpsToken;
   if (!token) return; // cloneRepo's own check will throw
 
   const headers = ghHeaders(token);
