@@ -82,17 +82,45 @@ export class PipelinesService {
     const id = randomUUID();
     const ymlDir = `${config.documentDir}/yml/`;
     const ymlPath = `${ymlDir}${id}.yml`;
-    const sqlPath = `${config.documentDir}/sql/${id}`;
+    const sqlDir = `${config.documentDir}/sql/`;
+    const sqlPath = `${sqlDir}${id}`;
+    await new Promise((res) => {
+      const ex = fs.existsSync(config.documentDir);
+      if (ex) return res(1);
+      fs.mkdir(config.documentDir, (err) => {
+        console.log('fs mkdir err', err);
+        res(1);
+      });
+    });
+    await new Promise((res) => {
+      const ex = fs.existsSync(sqlDir);
+      if (ex) return res(1);
+      fs.mkdir(sqlDir, (err) => {
+        console.log('fs mkdir err', err);
+        res(1);
+      });
+    });
+    await new Promise((res) => {
+      const ex = fs.existsSync(config.documentDir);
+      if (ex) return res(1);
+      fs.mkdir(config.documentDir, (err) => {
+        console.log('fs mkdir err', err);
+        res(1);
+      });
+    });
     await new Promise((res) => {
       const ex = fs.existsSync(ymlDir);
+      console.info('exists', ex);
       if (ex) return res(1);
 
-      fs.mkdir(ymlDir, () => {
+      fs.mkdir(ymlDir, (err) => {
+        console.log('fs mkdir err', err);
         res(1);
       });
     });
     await new Promise((res) =>
-      fs.mkdir(sqlPath, () => {
+      fs.mkdir(sqlPath, (err) => {
+        console.log('fs mkdir err', err);
         res(1);
       }),
     );
@@ -104,15 +132,20 @@ export class PipelinesService {
 
           // console.info('after writing yml, starting transpiler');
 
-          const transpiler = spawn('deno', [
-            'run',
-            `--allow-read=${pathToTranspiler},${config.documentDir}`,
-            `--allow-write=${config.documentDir}`,
-            pathToTranspiler,
-            ymlPath,
-            sqlPath,
-            '--svg',
-          ]);
+          const transpiler = spawn(
+            'deno',
+            [
+              'run',
+              '--allow-env',
+              `--allow-read=${pathToTranspiler},${config.documentDir}`,
+              `--allow-write=${config.documentDir}`,
+              pathToTranspiler,
+              ymlPath,
+              sqlPath,
+              '--svg',
+            ],
+            { env: {} },
+          );
 
           transpiler.stdout.on('data', (data: Buffer) => {
             console.error('yml transpiler stdout', data.toString('utf-8'));
